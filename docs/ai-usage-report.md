@@ -216,7 +216,9 @@ The `conversations/` folder contains the complete and unedited Assignment 4 conv
 The `artifacts/` folder contains intermediate files or notes produced during the development process before final editing.
 
 The AI Evidence ZIP is not committed to the GitHub repository.
+## AI Use for the Presentation
 
+ChatGPT was used to help organize the presentation structure and prepare speaking points for the application demonstration. I reviewed and adapted the content before using it in my presentation. I will create and deliver the final presentation myself.
 ## 9. Declaration
 
 Name: Rimas Binotay
