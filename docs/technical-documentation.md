@@ -2,32 +2,36 @@
 
 ## 1. Project Overview
 
-This project is an interactive personal portfolio website created for Assignment 3.
+This project is an interactive personal portfolio web application created for Assignment 4.
 
 It was developed using HTML5, CSS3, and JavaScript without external frameworks. The website includes About, Projects, GitHub Repositories, and Contact sections.
 
-Assignment 3 improvements include:
+Assignment 4 improvements include:
 
 - GitHub API integration.
 - Dynamic GitHub repository loading.
+- GitHub repository search.
 - Repository sorting by name, stars, and update date.
 - Loading and error messages for API requests.
+- A message when no repositories match the search.
 - Dynamic project filtering.
 - Dark and light theme switching.
 - Saving the selected theme with `localStorage`.
 - Contact-form validation and feedback.
 - Responsive design for mobile and desktop screens.
 - Lazy loading for project images.
+- Deployment using GitHub Pages.
 
 ## 2. Project Structure
 
 - `index.html`: Main website structure and content.
 - `css/styles.css`: Layout, colors, responsive styles, buttons, and animations.
-- `js/script.js`: Theme toggle, project filtering, GitHub API integration, sorting, and form validation.
+- `js/script.js`: Theme toggle, project filtering, GitHub API integration, search, sorting, and form validation.
 - `assets/images/`: Stores website image assets.
 - `docs/ai-usage-report.md`: Describes how AI tools were used.
 - `docs/technical-documentation.md`: Contains this technical documentation.
 - `README.md`: Contains the project description, setup instructions, features, and links.
+- `.gitignore`: Contains files that should not be included in the repository.
 
 ## 3. HTML Structure
 
@@ -58,9 +62,11 @@ Each project card includes a `data-category` attribute.
 
 The GitHub section contains:
 
+- A repository search input.
+- A sorting dropdown.
 - A loading message.
 - An error message.
-- A sorting dropdown.
+- An empty search-result message.
 - A container for dynamically generated repositories.
 
 ## 4. CSS and Responsive Design
@@ -71,7 +77,11 @@ CSS custom properties are used for the website colors.
 
 The light theme is defined under `:root`.
 
-The dark theme is defined under `[data-theme="dark"]`.
+The dark theme is defined under:
+
+```css
+[data-theme="dark"]
+```
 
 JavaScript adds or removes the `data-theme="dark"` attribute from the `body` element.
 
@@ -79,7 +89,9 @@ JavaScript adds or removes the `data-theme="dark"` attribute from the `body` ele
 
 CSS Grid is used for project and repository cards:
 
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+```css
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+```
 
 This allows cards to resize and wrap automatically.
 
@@ -90,6 +102,7 @@ Flexbox is used for:
 - Contact form fields.
 - Project filter buttons.
 - GitHub repository controls.
+- Search and sorting controls.
 
 A media query for screens smaller than 600 pixels changes the navigation and GitHub controls to a mobile-friendly layout.
 
@@ -138,7 +151,9 @@ When a filter is selected:
 
 The website retrieves public repositories from the GitHub API using:
 
-    https://api.github.com/users/Rimas449/repos?per_page=100
+```text
+https://api.github.com/users/Rimas449/repos?per_page=100
+```
 
 The request uses the JavaScript `fetch()` function and `async/await`.
 
@@ -162,6 +177,20 @@ Repository cards display:
 
 Repository text is inserted using `textContent` to safely display API data.
 
+### Repository Search
+
+The search input allows the user to search repositories by name or description.
+
+When the user enters text:
+
+1. The search text is converted to lowercase.
+2. The repository name and description are checked.
+3. Repositories that contain the search text remain visible.
+4. Repositories that do not match are hidden.
+5. An empty-state message appears if there are no matches.
+
+The search runs when the user types using the `input` event listener.
+
 ### Repository Sorting
 
 The sorting dropdown allows repositories to be sorted by:
@@ -177,6 +206,8 @@ The sorting logic uses:
 - `localeCompare()` for repository names.
 - `stargazers_count` for stars.
 - `updated_at` dates for recently updated repositories.
+
+Search and sorting work together. The application first filters the repositories based on the search text and then sorts the remaining results.
 
 ### Contact Form Validation
 
@@ -200,6 +231,7 @@ The application manages several pieces of state:
 
 - The selected theme is stored in `localStorage`.
 - The loaded GitHub repositories are stored in the `repositories` array.
+- The current search text is read from the GitHub search input.
 - The selected project filter is represented by the active filter button.
 - The selected repository sort option is read from the sorting dropdown.
 - Loading and error states are controlled using the `hidden` property.
@@ -215,6 +247,7 @@ The website handles errors in several ways:
 - The repository area is cleared if the API request fails.
 - Empty contact-form fields display an error message.
 - The empty-project message appears when no projects match a filter.
+- The empty repository message appears when no search results match.
 - Browser validation checks the email input format.
 
 ## 8. Performance Improvements
@@ -226,8 +259,9 @@ The following performance improvements were used:
 - Project images use `loading="lazy"`.
 - CSS variables reduce repeated styling rules.
 - Repository cards are created only after API data is loaded.
-- Reusable JavaScript functions are used for rendering and sorting.
+- Reusable JavaScript functions are used for rendering, searching, and sorting.
 - The project uses a simple static structure with no build tools.
+- Only matching repository cards are rendered after a search.
 
 ## 9. How to Run the Project
 
@@ -245,18 +279,23 @@ The website is also deployed using GitHub Pages.
 
 ## 10. Testing
 
-The following tests should be completed:
+The following tests were completed:
 
 - The website opens correctly.
 - Navigation links move to the correct sections.
 - The dark/light theme button works.
 - The selected theme remains after refreshing.
 - The All filter displays all projects.
-- The Web filter displays web projects.
-- The API filter displays API projects.
+- The Web filter displays the web project.
+- The API filter displays the API project.
 - GitHub repositories load from the API.
 - The loading message appears while repositories are loading.
-- Repository sorting works by name, stars, and update date.
+- Repository search works by name.
+- Repository search works by description.
+- The empty search-result message appears when there are no matches.
+- Repository sorting works by name.
+- Repository sorting works by stars.
+- Repository sorting works by update date.
 - Repository links open the correct GitHub pages.
 - The API error message appears if the request fails.
 - Empty form fields display an error message.
@@ -272,14 +311,15 @@ ChatGPT was used as a learning and development assistant.
 
 It helped with:
 
-- Planning Assignment 3 requirements.
+- Planning Assignment 4 requirements.
 - Adding the GitHub API integration.
+- Creating repository search logic.
 - Creating repository sorting logic.
 - Improving loading and error handling.
 - Maintaining the project filter.
 - Improving contact-form validation.
-- Creating CSS styles for the new GitHub section.
-- Updating the README and documentation.
+- Creating CSS styles for the search box and GitHub section.
+- Updating the README and technical documentation.
 - Explaining how to test and deploy the project.
 
 The code was reviewed, edited, tested, and adapted to fit the existing portfolio design. The final project was not submitted as unmodified AI-generated output.
