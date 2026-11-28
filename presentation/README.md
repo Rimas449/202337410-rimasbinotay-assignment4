@@ -1,5 +1,5 @@
 # Assignment 4 Presentation
 
-The presentation video is included in this folder.
+A compressed version of the presentation video is included in this folder for reference.
 
-File: `demo-video.mp4`
+A higher-quality version of the presentation video has been submitted separately on Blackboard.
