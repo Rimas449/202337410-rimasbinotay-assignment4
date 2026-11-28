@@ -1,19 +1,23 @@
-// Select existing interactive elements
+// Theme controls
 const themeToggleBtn = document.getElementById("theme-toggle");
-const contactForm = document.getElementById("contact-form");
+
+// Project controls
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
 const emptyProjectsMessage = document.getElementById("empty-projects");
+
+// Contact form controls
+const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
-
-// Select GitHub API elements
+// GitHub repository controls
 const githubLoading = document.getElementById("github-loading");
 const githubError = document.getElementById("github-error");
+const githubEmpty = document.getElementById("github-empty");
 const githubRepositories = document.getElementById("github-repositories");
 const githubSort = document.getElementById("github-sort");
+const githubSearch = document.getElementById("github-search");
 
-// Store repositories received from the API
 let repositories = [];
 
 // Load the saved theme
@@ -26,7 +30,7 @@ if (savedTheme === "dark") {
   themeToggleBtn.textContent = "🌙";
 }
 
-// Toggle dark and light themes
+// Toggle between dark and light themes
 themeToggleBtn.addEventListener("click", () => {
   const isDark =
     document.body.getAttribute("data-theme") === "dark";
@@ -42,7 +46,7 @@ themeToggleBtn.addEventListener("click", () => {
   }
 });
 
-// Filter the original project cards
+// Filter portfolio projects
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const selectedFilter = button.dataset.filter;
@@ -55,9 +59,11 @@ filterButtons.forEach((button) => {
     button.classList.add("active");
 
     projectCards.forEach((card) => {
+      const category = card.dataset.category;
+
       const shouldShow =
         selectedFilter === "all" ||
-        card.dataset.category === selectedFilter;
+        category === selectedFilter;
 
       card.style.display = shouldShow ? "flex" : "none";
 
@@ -70,7 +76,7 @@ filterButtons.forEach((button) => {
   });
 });
 
-// Validate and submit the contact form
+// Submit and validate the contact form
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
@@ -81,21 +87,24 @@ contactForm.addEventListener("submit", (event) => {
   if (!nameInput || !emailInput || !messageInput) {
     formStatus.textContent =
       "Please complete all fields before sending your message.";
+
     formStatus.className = "form-status error";
     return;
   }
 
   formStatus.textContent =
     `Thank you, ${nameInput}! Your message has been received.`;
+
   formStatus.className = "form-status success";
 
   contactForm.reset();
 });
 
-// Fetch repositories from the GitHub API
+// Load repositories from GitHub
 async function loadRepositories() {
   githubLoading.hidden = false;
   githubError.hidden = true;
+  githubEmpty.hidden = true;
 
   try {
     const response = await fetch(
@@ -103,7 +112,7 @@ async function loadRepositories() {
     );
 
     if (!response.ok) {
-      throw new Error("GitHub API request failed");
+      throw new Error("GitHub request failed");
     }
 
     repositories = await response.json();
@@ -117,7 +126,7 @@ async function loadRepositories() {
   }
 }
 
-// Sort repositories based on the selected option
+// Sort repositories
 function sortRepositories(repositoryList) {
   const selectedSort = githubSort.value;
 
@@ -130,21 +139,49 @@ function sortRepositories(repositoryList) {
       return repoB.stargazers_count - repoA.stargazers_count;
     }
 
-    return new Date(repoB.updated_at) - new Date(repoA.updated_at);
+    return new Date(repoB.updated_at) -
+      new Date(repoA.updated_at);
   });
 }
 
-// Display repositories on the page
+// Search repositories by name or description
+function searchRepositories(repositoryList) {
+  const searchText = githubSearch.value
+    .trim()
+    .toLowerCase();
+
+  if (!searchText) {
+    return repositoryList;
+  }
+
+  return repositoryList.filter((repository) => {
+    const name = repository.name.toLowerCase();
+    const description =
+      (repository.description || "").toLowerCase();
+
+    return (
+      name.includes(searchText) ||
+      description.includes(searchText)
+    );
+  });
+}
+
+// Display repository cards
 function renderRepositories() {
   githubRepositories.innerHTML = "";
 
-  if (repositories.length === 0) {
-    githubRepositories.textContent =
-      "No public GitHub repositories were found.";
+  const searchedRepositories =
+    searchRepositories(repositories);
+
+  const sortedRepositories =
+    sortRepositories(searchedRepositories);
+
+  if (sortedRepositories.length === 0) {
+    githubEmpty.hidden = false;
     return;
   }
 
-  const sortedRepositories = sortRepositories(repositories);
+  githubEmpty.hidden = true;
 
   sortedRepositories.forEach((repository) => {
     const card = document.createElement("article");
@@ -160,9 +197,10 @@ function renderRepositories() {
     description.textContent =
       repository.description || "No description available.";
 
-    const details = document.createElement("p");
-    details.textContent =
-      `Language: ${repository.language || "Not specified"} | Stars: ${repository.stargazers_count}`;
+    const statistics = document.createElement("p");
+    statistics.textContent =
+      `Stars: ${repository.stargazers_count} | ` +
+      `Forks: ${repository.forks_count}`;
 
     const link = document.createElement("a");
     link.href = repository.html_url;
@@ -172,16 +210,19 @@ function renderRepositories() {
 
     cardBody.appendChild(title);
     cardBody.appendChild(description);
-    cardBody.appendChild(details);
+    cardBody.appendChild(statistics);
     cardBody.appendChild(link);
-    card.appendChild(cardBody);
 
+    card.appendChild(cardBody);
     githubRepositories.appendChild(card);
   });
 }
 
-// Re-render repositories when the sorting option changes
+// Update repositories when sorting changes
 githubSort.addEventListener("change", renderRepositories);
 
-// Start loading the GitHub repositories
+// Update repositories while searching
+githubSearch.addEventListener("input", renderRepositories);
+
+// Start loading the repositories
 loadRepositories();
