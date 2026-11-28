@@ -1,26 +1,29 @@
-// Theme controls
 const themeToggleBtn = document.getElementById("theme-toggle");
 
-// Project controls
 const filterButtons = document.querySelectorAll(".filter-btn");
 const projectCards = document.querySelectorAll(".project-card");
-const emptyProjectsMessage = document.getElementById("empty-projects");
+const emptyProjectsMessage =
+  document.getElementById("empty-projects");
 
-// Contact form controls
 const contactForm = document.getElementById("contact-form");
 const formStatus = document.getElementById("form-status");
 
-// GitHub repository controls
-const githubLoading = document.getElementById("github-loading");
-const githubError = document.getElementById("github-error");
-const githubEmpty = document.getElementById("github-empty");
-const githubRepositories = document.getElementById("github-repositories");
-const githubSort = document.getElementById("github-sort");
-const githubSearch = document.getElementById("github-search");
+const githubLoading =
+  document.getElementById("github-loading");
+const githubError =
+  document.getElementById("github-error");
+const githubEmpty =
+  document.getElementById("github-empty");
+const githubRepositories =
+  document.getElementById("github-repositories");
+const githubSort =
+  document.getElementById("github-sort");
+const githubSearch =
+  document.getElementById("github-search");
 
 let repositories = [];
 
-// Load the saved theme
+/* Load saved theme */
 const savedTheme = localStorage.getItem("portfolio-theme");
 
 if (savedTheme === "dark") {
@@ -30,7 +33,7 @@ if (savedTheme === "dark") {
   themeToggleBtn.textContent = "🌙";
 }
 
-// Toggle between dark and light themes
+/* Toggle dark and light themes */
 themeToggleBtn.addEventListener("click", () => {
   const isDark =
     document.body.getAttribute("data-theme") === "dark";
@@ -46,7 +49,7 @@ themeToggleBtn.addEventListener("click", () => {
   }
 });
 
-// Filter portfolio projects
+/* Filter projects */
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const selectedFilter = button.dataset.filter;
@@ -59,11 +62,9 @@ filterButtons.forEach((button) => {
     button.classList.add("active");
 
     projectCards.forEach((card) => {
-      const category = card.dataset.category;
-
       const shouldShow =
         selectedFilter === "all" ||
-        category === selectedFilter;
+        card.dataset.category === selectedFilter;
 
       card.style.display = shouldShow ? "flex" : "none";
 
@@ -76,13 +77,18 @@ filterButtons.forEach((button) => {
   });
 });
 
-// Submit and validate the contact form
+/* Contact form validation */
 contactForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const nameInput = document.getElementById("name").value.trim();
-  const emailInput = document.getElementById("email").value.trim();
-  const messageInput = document.getElementById("message").value.trim();
+  const nameInput =
+    document.getElementById("name").value.trim();
+
+  const emailInput =
+    document.getElementById("email").value.trim();
+
+  const messageInput =
+    document.getElementById("message").value.trim();
 
   if (!nameInput || !emailInput || !messageInput) {
     formStatus.textContent =
@@ -100,7 +106,7 @@ contactForm.addEventListener("submit", (event) => {
   contactForm.reset();
 });
 
-// Load repositories from GitHub
+/* Load GitHub repositories */
 async function loadRepositories() {
   githubLoading.hidden = false;
   githubError.hidden = true;
@@ -126,7 +132,7 @@ async function loadRepositories() {
   }
 }
 
-// Sort repositories
+/* Sort repositories */
 function sortRepositories(repositoryList) {
   const selectedSort = githubSort.value;
 
@@ -136,15 +142,20 @@ function sortRepositories(repositoryList) {
     }
 
     if (selectedSort === "stars") {
-      return repoB.stargazers_count - repoA.stargazers_count;
+      return (
+        repoB.stargazers_count -
+        repoA.stargazers_count
+      );
     }
 
-    return new Date(repoB.updated_at) -
-      new Date(repoA.updated_at);
+    return (
+      new Date(repoB.updated_at) -
+      new Date(repoA.updated_at)
+    );
   });
 }
 
-// Search repositories by name or description
+/* Search repositories */
 function searchRepositories(repositoryList) {
   const searchText = githubSearch.value
     .trim()
@@ -155,18 +166,20 @@ function searchRepositories(repositoryList) {
   }
 
   return repositoryList.filter((repository) => {
-    const name = repository.name.toLowerCase();
-    const description =
+    const repositoryName =
+      repository.name.toLowerCase();
+
+    const repositoryDescription =
       (repository.description || "").toLowerCase();
 
     return (
-      name.includes(searchText) ||
-      description.includes(searchText)
+      repositoryName.includes(searchText) ||
+      repositoryDescription.includes(searchText)
     );
   });
 }
 
-// Display repository cards
+/* Display repositories */
 function renderRepositories() {
   githubRepositories.innerHTML = "";
 
@@ -195,7 +208,8 @@ function renderRepositories() {
 
     const description = document.createElement("p");
     description.textContent =
-      repository.description || "No description available.";
+      repository.description ||
+      "No description available.";
 
     const statistics = document.createElement("p");
     statistics.textContent =
@@ -218,11 +232,11 @@ function renderRepositories() {
   });
 }
 
-// Update repositories when sorting changes
+/* Update repositories when sorting */
 githubSort.addEventListener("change", renderRepositories);
 
-// Update repositories while searching
+/* Update repositories while searching */
 githubSearch.addEventListener("input", renderRepositories);
 
-// Start loading the repositories
+/* Start the API request */
 loadRepositories();
