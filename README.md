@@ -1,8 +1,8 @@
-# Personal Portfolio - Assignment 3
+# Personal Portfolio - Assignment 4
 
-An interactive and responsive personal portfolio website built using HTML, CSS, and JavaScript.
+An interactive and responsive personal portfolio web application built using HTML, CSS, and JavaScript.
 
-This project improves the previous portfolio by adding GitHub API integration, dynamic repository loading, repository sorting, API error handling, project filtering, theme preferences, form validation, and responsive design.
+This project builds on the previous assignments by combining the portfolio features into a complete web application. It includes GitHub API integration, repository search and sorting, project filtering, theme switching, form validation, responsive design, and GitHub Pages deployment.
 
 ## Features
 
@@ -15,6 +15,10 @@ This project improves the previous portfolio by adding GitHub API integration, d
 - **GitHub API Integration**
   - Loads public repositories from the GitHub API.
   - Displays repository names, descriptions, stars, forks, and links.
+
+- **Repository Search**
+  - Allows users to search repositories by name or description.
+  - Displays a message when no repositories match the search.
 
 - **Repository Sorting**
   - Sorts repositories by:
@@ -56,9 +60,10 @@ This project improves the previous portfolio by adding GitHub API integration, d
 │   └── script.js
 ├── assets/
 │   └── images/
-└── docs/
-    ├── ai-usage-report.md
-    └── technical-documentation.md
+├── docs/
+│   ├── ai-usage-report.md
+│   └── technical-documentation.md
+└── .gitignore
 ```
 
 ## Technologies Used
@@ -107,6 +112,12 @@ Use the project filter buttons:
 - **Web** displays web-based projects.
 - **API** displays projects that use an API.
 
+### Search GitHub Repositories
+
+Use the search box in the GitHub section.
+
+Type a repository name or description to display matching repositories. If no repository matches the search, an empty-state message is displayed.
+
 ### Sort GitHub Repositories
 
 Use the sorting dropdown in the GitHub section to sort repositories by:
@@ -130,6 +141,8 @@ The following features were tested:
 - Theme persistence after refreshing.
 - All, Web, and API project filters.
 - GitHub repository loading.
+- GitHub repository search.
+- Empty search results message.
 - Repository sorting.
 - Repository links.
 - API loading and error messages.
@@ -145,13 +158,14 @@ ChatGPT was used as a learning and development assistant during this assignment.
 
 It helped with:
 
-- Planning the Assignment 3 features.
-- Adding the GitHub API integration.
-- Creating repository sorting logic.
+- Planning the Assignment 4 features.
+- Adding the GitHub repository search feature.
+- Improving the GitHub repository section.
+- Creating JavaScript search and sorting logic.
 - Adding loading and error handling.
 - Maintaining the project filter.
 - Improving form validation and user feedback.
-- Adding CSS styles for the GitHub section.
+- Adding CSS styles for the search box and repository controls.
 - Updating the technical documentation and README.
 - Explaining GitHub Pages deployment and testing.
 
@@ -166,13 +180,13 @@ Detailed information is available in:
 
 The website is deployed using GitHub Pages:
 
-https://rimas449.github.io/202337410-rimasbinotay-assignment3/
+https://rimas449.github.io/202337410-rimasbinotay-assignment4/
 
 ## Repository
 
 The source code is available on GitHub:
 
-https://github.com/Rimas449/202337410-rimasbinotay-assignment3
+https://github.com/Rimas449/202337410-rimasbinotay-assignment4
 
 ## Author
 
